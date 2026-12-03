@@ -5,7 +5,7 @@ Usage: python -m carebridge.evaluate_csv data/test_set.csv dev      (tune on dev
 import csv
 import sys
 
-from .core import extract
+from .extract import extract
 
 SYMS = {"abdominal_pain", "dizziness", "vision_blackout", "headache", "chest_pain", "shortness_of_breath",
         "nausea", "fatigue", "fever", "palpitation", "syncope"}
