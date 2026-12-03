@@ -3,8 +3,10 @@ from datetime import datetime
 import pandas as pd
 import streamlit as st
 
+from src.demo import demo_entries
 from src.extract import extract_record
 from src.summary import summarize
+from src.translate import translate_reply, translate_symptoms
 
 st.set_page_config(page_title="PulseLink", page_icon="🩺", layout="wide")
 st.title("PulseLink")
@@ -17,7 +19,16 @@ st.info(
 if "entries" not in st.session_state:
     st.session_state.entries = []
 
-patient_tab, doctor_tab = st.tabs(["Patient", "Doctor"])
+with st.sidebar:
+    st.header("Demo")
+    if st.button("Load demo patient (Ayşe, 58, fictional)"):
+        st.session_state.entries = demo_entries()
+        st.session_state.pop("summary", None)
+    if st.button("Clear all entries"):
+        st.session_state.entries = []
+        st.session_state.pop("summary", None)
+
+patient_tab, doctor_tab, translator_tab = st.tabs(["Patient", "Doctor", "Translator"])
 
 with patient_tab:
     st.subheader("How are you feeling right now?")
@@ -49,7 +60,7 @@ with patient_tab:
 with doctor_tab:
     entries = st.session_state.entries
     if not entries:
-        st.write("No entries yet. Add some in the Patient tab.")
+        st.write("No entries yet. Add some in the Patient tab, or load the demo patient in the sidebar.")
     else:
         df = pd.DataFrame(entries)
 
@@ -81,3 +92,48 @@ with doctor_tab:
         with st.expander("Original entries (the patient's own words)"):
             for e in entries:
                 st.write(f"**{e['time']}** ({e['logged_by']}): {e['text']}")
+
+with translator_tab:
+    st.subheader("Medical Translator")
+    st.caption(
+        "A communication aid, not a replacement for a professional interpreter. "
+        "In an emergency, call local emergency services."
+    )
+    target = st.selectbox(
+        "Language the doctor speaks",
+        ["English", "German", "Spanish", "French", "Arabic", "Turkish"],
+    )
+    desc = st.text_area("Describe what you feel, in your own language", key="tr_input")
+    if st.button("Translate for the doctor"):
+        if desc.strip():
+            with st.spinner("Translating..."):
+                st.session_state.translation = translate_symptoms(desc, target)
+            st.session_state.pop("reply_text", None)
+        else:
+            st.warning("Please write something first.")
+
+    t = st.session_state.get("translation")
+    if t:
+        if t.red_flag:
+            st.error(
+                "This may be an emergency. Please contact local emergency services "
+                "or go to the nearest emergency department now."
+            )
+        st.markdown("**Show this to the doctor:**")
+        st.success(t.target_text)
+        st.markdown("**Check: this is what it says, translated back for you**")
+        st.write(t.back_translation)
+        if t.follow_up_questions:
+            st.markdown("**Details that could help the doctor (add them above and translate again):**")
+            for q in t.follow_up_questions:
+                st.write(f"- {q}")
+
+        st.divider()
+        st.markdown("**Conversation mode: the doctor's reply**")
+        reply = st.text_area("Type what the doctor said", key="tr_reply")
+        if st.button("Translate the reply"):
+            if reply.strip():
+                with st.spinner("Translating..."):
+                    st.session_state.reply_text = translate_reply(reply, t.patient_language)
+        if "reply_text" in st.session_state:
+            st.info(st.session_state.reply_text)
