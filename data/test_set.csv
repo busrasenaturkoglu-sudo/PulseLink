@@ -1,3 +1,20 @@
+<<<<<<< HEAD
 id,split,language,text,symptom,body_location,severity,duration,trigger,red_flag
 1,dev,en,"Sharp pain in my stomach after lunch, about 7/10, lasted an hour",stomach pain,stomach,7,1 hour,meal,0
 2,dev,tr,"Merdivenden çıkarken göğsüme baskı geldi ve nefesim daraldı",chest pressure and shortness of breath,chest,,,exertion,1
+=======
+id,split,ts,lang,text,symptoms,red_flag,severity,tricky,note
+D001,dev,2026-11-20T13:10,tr,Mideme ağrı saplandı bir anda. Şiddet: 6/10,abdominal_pain,0,6,0,
+D002,dev,2026-11-21T07:40,tr,"Başım döndü, gözüm karardı",dizziness;vision_blackout,0,,0,
+D003,dev,2026-11-22T19:05,en,No chest pain today but I feel very tired,fatigue,0,,1,negation: chest pain denied
+D004,dev,2026-11-23T02:15,tr,Gece nefesim daraldı bir an,shortness_of_breath,1,,0,
+D005,dev,2026-11-24T10:30,en,Sore muscles after the gym,,0,,1,non-emergency; no listed symptom
+D006,dev,2026-11-25T21:00,tr,Dün göğüs ağrım vardı ama bugün yok,,0,,1,tricky: past symptom resolved
+>>>>>>> 07a6b91 (Add CSV evaluator and test dataset)
+id,split,ts,lang,text,symptoms,red_flag,severity,tricky,note
+D001,dev,2026-11-20T13:10,tr,Mideme ağrı saplandı bir anda. Şiddet: 6/10,abdominal_pain,0,6,0,
+D002,dev,2026-11-21T07:40,tr,"Başım döndü, gözüm karardı",dizziness;vision_blackout,0,,0,
+D003,dev,2026-11-22T19:05,en,No chest pain today but I feel very tired,fatigue,0,,1,negation: chest pain denied
+D004,dev,2026-11-23T02:15,tr,Gece nefesim daraldı bir an,shortness_of_breath,1,,0,
+D005,dev,2026-11-24T10:30,en,Sore muscles after the gym,,0,,1,non-emergency; no listed symptom
+D006,dev,2026-11-25T21:00,tr,Dün göğüs ağrım vardı ama bugün yok,,0,,1,tricky: past symptom resolved
