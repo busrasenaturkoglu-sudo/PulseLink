@@ -1,0 +1,3 @@
+id,split,language,text,symptom,body_location,severity,duration,trigger,red_flag
+1,dev,en,"Sharp pain in my stomach after lunch, about 7/10, lasted an hour",stomach pain,stomach,7,1 hour,meal,0
+2,dev,tr,"Merdivenden çıkarken göğsüme baskı geldi ve nefesim daraldı",chest pressure and shortness of breath,chest,,,exertion,1

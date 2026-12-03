@@ -1,0 +1,3 @@
+id,text,gold_red_flag,gold_severity,gold_location,llm_red_flag,llm_severity,llm_location,base_red_flag,base_severity,base_location
+1,"Sharp pain in my stomach after lunch, about 7/10, lasted an hour",0,7.0,stomach,False,7.0,stomach,False,7.0,stomach
+2,Merdivenden çıkarken göğsüme baskı geldi ve nefesim daraldı,1,,chest,True,,chest,False,,chest
