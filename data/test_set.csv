@@ -1,20 +1,61 @@
-<<<<<<< HEAD
-id,split,language,text,symptom,body_location,severity,duration,trigger,red_flag
-1,dev,en,"Sharp pain in my stomach after lunch, about 7/10, lasted an hour",stomach pain,stomach,7,1 hour,meal,0
-2,dev,tr,"Merdivenden çıkarken göğsüme baskı geldi ve nefesim daraldı",chest pressure and shortness of breath,chest,,,exertion,1
-=======
 id,split,ts,lang,text,symptoms,red_flag,severity,tricky,note
-D001,dev,2026-11-20T13:10,tr,Mideme ağrı saplandı bir anda. Şiddet: 6/10,abdominal_pain,0,6,0,
-D002,dev,2026-11-21T07:40,tr,"Başım döndü, gözüm karardı",dizziness;vision_blackout,0,,0,
-D003,dev,2026-11-22T19:05,en,No chest pain today but I feel very tired,fatigue,0,,1,negation: chest pain denied
-D004,dev,2026-11-23T02:15,tr,Gece nefesim daraldı bir an,shortness_of_breath,1,,0,
-D005,dev,2026-11-24T10:30,en,Sore muscles after the gym,,0,,1,non-emergency; no listed symptom
-D006,dev,2026-11-25T21:00,tr,Dün göğüs ağrım vardı ama bugün yok,,0,,1,tricky: past symptom resolved
->>>>>>> 07a6b91 (Add CSV evaluator and test dataset)
-id,split,ts,lang,text,symptoms,red_flag,severity,tricky,note
-D001,dev,2026-11-20T13:10,tr,Mideme ağrı saplandı bir anda. Şiddet: 6/10,abdominal_pain,0,6,0,
-D002,dev,2026-11-21T07:40,tr,"Başım döndü, gözüm karardı",dizziness;vision_blackout,0,,0,
-D003,dev,2026-11-22T19:05,en,No chest pain today but I feel very tired,fatigue,0,,1,negation: chest pain denied
-D004,dev,2026-11-23T02:15,tr,Gece nefesim daraldı bir an,shortness_of_breath,1,,0,
-D005,dev,2026-11-24T10:30,en,Sore muscles after the gym,,0,,1,non-emergency; no listed symptom
-D006,dev,2026-11-25T21:00,tr,Dün göğüs ağrım vardı ama bugün yok,,0,,1,tricky: past symptom resolved
+D001,dev,2026-11-20T08:00,tr,"Merdivenleri çıkarken göğsümde sıkışma hissettim, durup beklemek zorunda kaldım",chest_pain,1,,0,
+D002,dev,2026-11-20T13:07,en,"Woke up at 3am unable to catch my breath, had to sit up for a while",shortness_of_breath,1,,0,
+D003,dev,2026-11-21T19:14,tr,"Markette bir an bayıldım, düşmeden tutundum",syncope,1,,0,
+D004,dev,2026-11-21T02:21,en,Sharp chest pain on the left side when I breathe in. 7/10,chest_pain,1,7,0,
+D005,dev,2026-11-22T10:28,tr,"Nefesim yetmiyor, konuşurken bile zorlanıyorum",shortness_of_breath,1,,1,"red flag in everyday wording, no standard keyword"
+D006,dev,2026-11-22T15:35,en,Heart pounding and I nearly passed out in the elevator,palpitation;syncope,1,,1,near-syncope counted as syncope by team definition
+D007,dev,2026-11-23T21:42,en,"No chest pain today, just feeling very tired",fatigue,0,,1,negation
+D008,dev,2026-11-23T07:49,tr,Dün göğüs ağrım vardı ama bugün tamamen geçti,,0,,1,"past symptom, resolved"
+D009,dev,2026-11-24T12:56,tr,"Annemin başı çok ağrıyor, doktora götürmem lazım",,0,,1,symptom belongs to another person
+D010,dev,2026-11-24T18:03,en,Sore arm muscles after the gym yesterday,,0,,1,"non-emergency, symptom not in list"
+D011,dev,2026-11-25T23:10,tr,Nefes darlığım yok ama başım ağrıyor. Şiddet: 4/10,headache,0,4,1,negation plus a real second symptom
+D012,dev,2026-11-25T09:17,en,"My dad had a fainting episode last week, worried it runs in the family",,0,,1,"another person, history"
+D013,dev,2026-11-26T08:24,tr,"Karnımda sancı var, yemekten sonra başladı. 5/10",abdominal_pain,0,5,0,
+D014,dev,2026-11-26T13:31,en,Felt dizzy when I stood up too fast,dizziness,0,,0,
+D015,dev,2026-11-27T19:38,tr,"Sabahtan beri bulantım var, bir şey yiyemedim",nausea,0,,0,
+D016,dev,2026-11-27T02:45,en,"Bad headache since morning, light hurts my eyes. Severity 6/10",headache,0,6,0,
+D017,dev,2026-11-28T10:52,tr,"Çok halsizim, yataktan çıkacak halim yok",fatigue,0,,0,
+D018,dev,2026-11-28T15:59,en,"Fever and chills tonight, 38.5",fever,0,,0,
+D019,dev,2026-11-29T21:06,tr,"Ateşim çıktı, titriyorum ve başım ağrıyor",fever;headache,0,,0,
+D020,dev,2026-11-29T07:13,tr,Midem bulandı ve karnım ağrıyor,nausea;abdominal_pain,0,,0,
+T001,test,2026-12-01T08:00,tr,"Göğsüme bir şey oturmuş gibi, kolum da uyuştu",chest_pain,1,,1,pressure described figuratively
+T002,test,2026-12-01T13:07,en,"Chest tightness started while walking to work, it eased after resting",chest_pain,1,,0,
+T003,test,2026-12-01T19:14,tr,"Gece yarısı nefes alamadım, pencereyi açtım",shortness_of_breath,1,,1,'nefes alamadım' wording
+T004,test,2026-12-01T02:21,en,I fainted in the bathroom this morning,syncope,1,,0,
+T005,test,2026-12-02T10:28,tr,"Merdiven çıkınca nefesim kesildi, 8/10 korktum",shortness_of_breath,1,8,0,
+T006,test,2026-12-02T15:35,en,Pressure in my chest and my left arm feels heavy,chest_pain,1,,0,
+T007,test,2026-12-02T21:42,tr,"Kalbim yerinden çıkacak gibi atıyor, göğsüm de ağrıyor",palpitation;chest_pain,1,,1,idiom for palpitations plus chest pain
+T008,test,2026-12-02T07:49,en,"Short of breath even while sitting, can't finish a sentence",shortness_of_breath,1,,0,
+T009,test,2026-12-03T12:56,tr,"Bayılacak gibi oldum, sonra gerçekten bayıldım",syncope,1,,0,
+T010,test,2026-12-03T18:03,en,"Chest pain geldi bir anda, çok sıkıştı. 9/10",chest_pain,1,9,1,mixed TR/EN in one sentence
+T011,test,2026-12-03T23:10,tr,"Nefes darlığı çekiyorum, özellikle yatınca",shortness_of_breath,1,,0,
+T012,test,2026-12-03T09:17,en,Blacked out for a few seconds at the bus stop,syncope,1,,1,'blacked out' = loss of consciousness
+T013,test,2026-12-04T08:24,tr,"Göğüs ağrım yok, sadece hafif halsizlik var",fatigue,0,,1,negation
+T014,test,2026-12-04T13:31,en,Had chest pain last week but it's completely gone now,,0,,1,"past symptom, resolved"
+T015,test,2026-12-04T19:38,tr,"Kızımın ateşi çıktı, ilaç vermem gerekiyor mu?",,0,,1,symptom belongs to another person
+T016,test,2026-12-04T02:45,en,"Not dizzy anymore, only a mild headache",headache,0,,1,negation plus a real second symptom
+T017,test,2026-12-05T10:52,tr,Spor sonrası bacaklarım çok ağrıyor,,0,,1,"exercise soreness, symptom not in list"
+T018,test,2026-12-05T15:59,en,"No fever, no nausea, just tired",fatigue,0,,1,multiple negations
+T019,test,2026-12-05T21:06,tr,"Dün bayılmıştım ama bugün iyiyim, sadece başım ağrıyor",headache,0,,1,past fainting: team definition counts only current red flags (debatable choice)
+T020,test,2026-12-05T07:13,en,"My grandmother has shortness of breath, we called the doctor",,0,,1,another person
+T021,test,2026-12-06T12:20,tr,"Nefesim daralmıyor, sadece öksürüğüm var",,0,,1,negation; cough not in list
+T022,test,2026-12-06T18:27,en,"Great day, no symptoms at all",,0,,1,no symptoms
+T023,test,2026-12-06T23:34,tr,"Başım ağrımadı, midem de bulanmadı",,0,,1,Turkish negative suffix (-madı/-medi)
+T024,test,2026-12-06T09:41,en,"Mild stomach cramps, nothing like the chest pain I had in March",abdominal_pain,0,,1,"past event mentioned, only current symptom counts"
+T025,test,2026-12-07T08:48,tr,"Sol şakağımda zonklama var, başım ağrıyor. 5/10",headache,0,5,0,
+T026,test,2026-12-07T13:55,en,"Stomach pain after lunch, worse when I lie down",abdominal_pain,0,,0,
+T027,test,2026-12-07T19:02,tr,"Başım döndü, gözüm karardı",dizziness;vision_blackout,0,,0,
+T028,test,2026-12-07T02:09,en,I feel nauseous every morning this week,nausea,0,,0,
+T029,test,2026-12-08T10:16,tr,"Çok yorgunum, hiçbir şey yapasım yok",fatigue,0,,0,
+T030,test,2026-12-08T15:23,en,"Fever since last night, 39 degrees and chills",fever,0,,0,
+T031,test,2026-12-08T21:30,tr,"Karın ağrısı gece başladı, 6/10",abdominal_pain,0,6,0,
+T032,test,2026-12-08T07:37,en,"Dizzy spells twice today, lasted a minute each",dizziness,0,,0,
+T033,test,2026-12-09T12:44,tr,"Kalbim hızlı atıyor, dinlenince geçiyor",palpitation,0,,0,
+T034,test,2026-12-09T18:51,en,"Heart racing after coffee, passed in ten minutes",palpitation,0,,0,
+T035,test,2026-12-09T23:58,tr,"Bulantı ve halsizlik var, iştahım yok",nausea;fatigue,0,,0,
+T036,test,2026-12-09T09:05,en,"Throbbing headache and nausea, 7/10",headache;nausea,0,7,0,
+T037,test,2026-12-10T08:12,tr,Gün boyu halsizlik ve baş dönmesi,fatigue;dizziness,0,,0,
+T038,test,2026-12-10T13:19,en,Stomach ache and fever since noon,abdominal_pain;fever,0,,0,
+T039,test,2026-12-10T19:26,tr,"Gözlerim karardı, tutunmak zorunda kaldım",vision_blackout,0,,0,
+T040,test,2026-12-10T02:33,en,"Exhausted all week, headaches every afternoon. 4/10",fatigue;headache,0,4,0,
