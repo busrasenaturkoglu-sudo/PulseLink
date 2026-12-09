@@ -15,6 +15,7 @@ st.info(
     "PulseLink does not diagnose or recommend treatment. "
     "The final decision always belongs to the doctor."
 )
+st.warning("Demo with fictional data only. Please do not enter real health information.")
 
 if "entries" not in st.session_state:
     st.session_state.entries = []
