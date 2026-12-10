@@ -1,10 +1,9 @@
-import os
 from typing import Optional
 
-from google import genai
 from google.genai import types
 from pydantic import BaseModel
 
+from src.client import generate
 from src.config import MODEL_NAME
 
 
@@ -45,28 +44,9 @@ Rules:
   Otherwise false. red_flag does not depend on the severity estimate.
 """
 
-_client = None
-
-
-def get_client():
-    global _client
-    if _client is None:
-        key = os.environ.get("GEMINI_API_KEY")
-        if not key:
-            try:
-                import streamlit as st
-
-                key = st.secrets["GEMINI_API_KEY"]
-            except Exception:
-                key = None
-        if not key:
-            raise RuntimeError("GEMINI_API_KEY is not set")
-        _client = genai.Client(api_key=key.strip())
-    return _client
-
 
 def extract_record(text: str) -> SymptomRecord:
-    response = get_client().models.generate_content(
+    response = generate(
         model=MODEL_NAME,
         contents=text,
         config=types.GenerateContentConfig(

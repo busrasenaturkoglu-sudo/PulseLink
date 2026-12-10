@@ -1,6 +1,6 @@
-from google import genai
 from google.genai import types
 
+from src.client import generate
 from src.config import MODEL_NAME
 
 SUMMARY_PROMPT = """You summarize a patient's self-logged symptom entries for a doctor.
@@ -12,12 +12,10 @@ Rules:
 - Write in English.
 """
 
-client = genai.Client()
-
 
 def summarize(entries: list) -> str:
     lines = [f"{i + 1}. [{e['time']}] {e['text']}" for i, e in enumerate(entries)]
-    response = client.models.generate_content(
+    response = generate(
         model=MODEL_NAME,
         contents="\n".join(lines),
         config=types.GenerateContentConfig(

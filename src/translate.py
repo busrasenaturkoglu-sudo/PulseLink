@@ -1,9 +1,9 @@
 from typing import List
 
-from google import genai
 from google.genai import types
 from pydantic import BaseModel
 
+from src.client import generate
 from src.config import MODEL_NAME
 
 
@@ -37,11 +37,9 @@ REPLY_PROMPT = """Translate the doctor's message into {language}, in simple ever
 Keep numbers, doses, times, and instructions exact. Do not add or remove medical information.
 Output only the translation."""
 
-client = genai.Client()
-
 
 def translate_symptoms(text: str, target_language: str) -> MedTranslation:
-    response = client.models.generate_content(
+    response = generate(
         model=MODEL_NAME,
         contents=f"Target language: {target_language}\nPatient's words: {text}",
         config=types.GenerateContentConfig(
@@ -55,7 +53,7 @@ def translate_symptoms(text: str, target_language: str) -> MedTranslation:
 
 
 def translate_reply(text: str, patient_language: str) -> str:
-    response = client.models.generate_content(
+    response = generate(
         model=MODEL_NAME,
         contents=text,
         config=types.GenerateContentConfig(
