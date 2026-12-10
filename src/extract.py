@@ -1,3 +1,4 @@
+import os
 from typing import Optional
 
 from google import genai
@@ -29,11 +30,28 @@ Rules:
   Otherwise false. Mild or clearly non-urgent symptoms are false.
 """
 
-client = genai.Client()
+_client = None
+
+
+def get_client():
+    global _client
+    if _client is None:
+        key = os.environ.get("GEMINI_API_KEY")
+        if not key:
+            try:
+                import streamlit as st
+
+                key = st.secrets["GEMINI_API_KEY"]
+            except Exception:
+                key = None
+        if not key:
+            raise RuntimeError("GEMINI_API_KEY is not set")
+        _client = genai.Client(api_key=key.strip())
+    return _client
 
 
 def extract_record(text: str) -> SymptomRecord:
-    response = client.models.generate_content(
+    response = get_client().models.generate_content(
         model=MODEL_NAME,
         contents=text,
         config=types.GenerateContentConfig(
